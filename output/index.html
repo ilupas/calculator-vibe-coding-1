@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11171e">
+  <meta name="description" content="Простой калькулятор с основными операциями, процентами и управлением с клавиатуры.">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-heading">
+      <span class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="5" y="2.5" width="14" height="19" rx="3"/>
+          <path d="M8.5 7h7M8.5 11.5h1M14.5 11.5h1M8.5 15h1M14.5 15h1M8.5 18.5h1M14.5 18.5h1"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Калькулятор</h1>
+        <p>Для больших и маленьких задач</p>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="Калькулятор">
+      <div class="display">
+        <div class="display-heading">
+          <span>Результат</span>
+          <button class="backspace" type="button" data-action="backspace" aria-label="Удалить последнюю цифру" title="Удалить цифру · Backspace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7 7-7Z"/>
+              <path d="m11 9 6 6m0-6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="expression" id="expression" aria-hidden="true">&nbsp;</p>
+        <output class="result" id="result" aria-label="Результат" aria-live="polite" aria-atomic="true">0</output>
+        <p class="message" id="message" role="status"></p>
+      </div>
+
+      <div class="keypad" aria-label="Клавиши калькулятора">
+        <button class="key key--utility" type="button" data-action="clear" aria-label="Сбросить всё" title="Сбросить всё · Esc">AC</button>
+        <button class="key key--utility" type="button" data-action="sign" aria-label="Изменить знак">±</button>
+        <button class="key key--utility" type="button" data-action="percent" aria-label="Процент">%</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="/" aria-label="Разделить" aria-pressed="false">÷</button>
+
+        <button class="key" type="button" data-action="digit" data-value="7">7</button>
+        <button class="key" type="button" data-action="digit" data-value="8">8</button>
+        <button class="key" type="button" data-action="digit" data-value="9">9</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="*" aria-label="Умножить" aria-pressed="false">×</button>
+
+        <button class="key" type="button" data-action="digit" data-value="4">4</button>
+        <button class="key" type="button" data-action="digit" data-value="5">5</button>
+        <button class="key" type="button" data-action="digit" data-value="6">6</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="-" aria-label="Вычесть" aria-pressed="false">−</button>
+
+        <button class="key" type="button" data-action="digit" data-value="1">1</button>
+        <button class="key" type="button" data-action="digit" data-value="2">2</button>
+        <button class="key" type="button" data-action="digit" data-value="3">3</button>
+        <button class="key key--operator" type="button" data-action="operator" data-value="+" aria-label="Прибавить" aria-pressed="false">+</button>
+
+        <button class="key key--zero" type="button" data-action="digit" data-value="0">0</button>
+        <button class="key" type="button" data-action="decimal" aria-label="Десятичная запятая">,</button>
+        <button class="key key--equals" type="button" data-action="equals" aria-label="Вычислить" title="Вычислить · Enter">=</button>
+      </div>
+    </section>
+
+    <footer class="keyboard-hint">
+      <span><kbd>Enter</kbd> результат</span>
+      <span class="hint-divider" aria-hidden="true"></span>
+      <span><kbd>Esc</kbd> сброс</span>
+    </footer>
+    <noscript>Для работы калькулятора включите JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
